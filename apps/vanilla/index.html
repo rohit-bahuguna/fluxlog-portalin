@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FluxLog Vanilla JS Sandbox</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: radial-gradient(circle at 50% 0%, #1a1e30 0%, #0d0f14 100%);
+      color: #f3f4f6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 4rem;
+      margin: 0;
+    }
+    .container {
+      max-width: 600px;
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p {
+      color: #9ca3af;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #818cf8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 3rem;
+      transition: gap 0.2s;
+    }
+    .back-btn:hover {
+      gap: 0.75rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 0.8rem;
+      background: rgba(247, 223, 30, 0.1);
+      border: 1px solid rgba(247, 223, 30, 0.2);
+      border-radius: 99px;
+      color: #f7df1e;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Hub
+    </a>
+    
+    <div class="badge">Vanilla Environment</div>
+    <h1>Vanilla JS Sandbox</h1>
+    <p>
+      This sandbox loads the raw IIFE build of the FluxLog SDK directly via a script tag. It hooks into global window event listeners and patches Native APIs (fetch/XMLHttpRequest) to monitor diagnostic events automatically.
+    </p>
+    <p>
+      Use the overlay drawer on the right to configure parameters and trigger custom events.
+    </p>
+  </div>
+
+  <!-- Load Global SDK IIFE Bundle -->
+  <script src="/sdk/monitor.global.js"></script>
+  <!-- Configure Framework Info -->
+  <script>
+    window.FluxLogFramework = "Vanilla";
+  </script>
+  <!-- Load Test Overlay Control Drawer -->
+  <script src="/sdk/test-kit.js"></script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FluxLog Multi-Framework SDK Diagnostic Testing and Stress Harness Platform.">
+  <title>FluxLog Harness Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #151824 0%, #0d0f14 100%);
+      --card-bg: rgba(22, 26, 41, 0.45);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-color: #6366f1;
+      --accent-gradient: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --glow-shadow: 0 0 30px rgba(99, 102, 241, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4rem 2rem;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 4rem;
+      position: relative;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 200px;
+      background: rgba(99, 102, 241, 0.12);
+      filter: blur(100px);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .logo-badge {
+      display: inline-block;
+      padding: 0.5rem 1.25rem;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #818cf8;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      width: 100%;
+      max-width: 1100px;
+      margin-bottom: 4rem;
+    }
+
+    .framework-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .framework-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 100%);
+      opacity: 1;
+      transition: opacity 0.4s;
+    }
+
+    .framework-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(99, 102, 241, 0.35);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(99, 102, 241, 0.1);
+    }
+
+    .framework-card:hover::before {
+      opacity: 0;
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+      font-size: 1.75rem;
+      transition: all 0.3s;
+    }
+
+    .framework-card:hover .card-icon {
+      background: var(--accent-gradient);
+      border-color: transparent;
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 2rem;
+      flex-grow: 1;
+    }
+
+    .card-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #818cf8;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.2s;
+    }
+
+    .framework-card:hover .card-link {
+      gap: 0.75rem;
+    }
+
+    .card-link svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: auto;
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 0.85rem;
+    }
+
+    /* Colors and adjustments per framework */
+    .vanilla:hover .card-icon { background: linear-gradient(135deg, #f7df1e 0%, #d6ba18 100%); box-shadow: 0 0 15px rgba(247, 223, 30, 0.3); }
+    .vanilla:hover .card-link { color: #f7df1e; }
+    
+    .react:hover .card-icon { background: linear-gradient(135deg, #61dafb 0%, #00bcff 100%); box-shadow: 0 0 15px rgba(97, 218, 251, 0.3); }
+    .react:hover .card-link { color: #61dafb; }
+
+    .vue:hover .card-icon { background: linear-gradient(135deg, #42b883 0%, #35495e 100%); box-shadow: 0 0 15px rgba(66, 184, 131, 0.3); }
+    .vue:hover .card-link { color: #42b883; }
+
+    .angular:hover .card-icon { background: linear-gradient(135deg, #dd0031 0%, #a6120d 100%); box-shadow: 0 0 15px rgba(221, 0, 49, 0.3); }
+    .angular:hover .card-link { color: #dd0031; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-badge" id="logo-badge-id">FluxLog Portalin</div>
+    <h1 id="main-title">Multi-Framework SDK Harness</h1>
+    <p class="subtitle" id="subtitle-desc">
+      A premium playground to run stress, offline, and UI freeze simulation trials for the FluxLog JavaScript telemetry tracking agents.
+    </p>
+  </header>
+
+  <main class="main-grid" id="apps-grid">
+    <a href="/vanilla/" class="framework-card vanilla" id="vanilla-card">
+      <div class="card-icon">⚡</div>
+      <h2 class="card-title">Vanilla JS</h2>
+      <p class="card-desc">HTML script import. Direct integration verification with basic listeners and event captures.</p>
+      <div class="card-link">
+        Enter Sandbox
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </a>
+
+    <a href="/react/" class="framework-card react" id="react-card">
+      <div class="card-icon">⚛️</div>
+      <h2 class="card-title">React SPA</h2>
+      <p class="card-desc">Adapters integration validating rendering crashes and state captures utilizing error boundaries.</p>
+      <div class="card-link">
+        Enter Sandbox
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </a>
+
+    <a href="/vue/" class="framework-card vue" id="vue-card">
+      <div class="card-icon">💚</div>
+      <h2 class="card-title">Vue App</h2>
+      <p class="card-desc">Vue context plugin wrapper hooks. Evaluates app-level exceptions and component hooks.</p>
+      <div class="card-link">
+        Enter Sandbox
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </a>
+
+    <a href="/angular/" class="framework-card angular" id="angular-card">
+      <div class="card-icon">🅰️</div>
+      <h2 class="card-title">Angular 18</h2>
+      <p class="card-desc">Angular service hooks. Tests custom lifecycle ErrorHandler integration mapping Zone.js exceptions.</p>
+      <div class="card-link">
+        Enter Sandbox
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </a>
+  </main>
+
+  <footer>
+    &copy; 2026 FluxLog Diagnostics Systems. All rights reserved.
+  </footer>
+</body>
+</html>

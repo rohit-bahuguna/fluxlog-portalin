@@ -1,0 +1,18 @@
+{
+  "name": "fluxlog-portalin-root",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "bun run --watch server/index.ts",
+    "sync": "powershell -File scripts/sync-sdk.ps1",
+    "build:all": "powershell -File scripts/build-all.ps1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14"
+  },
+  "overrides": {
+    "@fluxlog/core": "file:../fluxlog-sdk/packages/core"
+  }
+}
