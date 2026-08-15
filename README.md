@@ -1,5 +1,9 @@
 # FluxLog Portalin
 
+## About
+
+FluxLog Portalin is a multi-framework testing harness for the FluxLog JavaScript telemetry SDK. It runs the same CDN bundle across Vanilla, React, Vue, and Angular sandboxes with a shared test-kit overlay for triggering diagnostics and verifying end-to-end ingestion. It exists to stress the SDK's queue and confirm events land in the FluxLog monitoring portal.
+
 Multi-framework SDK testing harness for the FluxLog JavaScript telemetry SDK.
 Every framework sandbox loads the same CDN bundle (`/sdk/monitor.global.js`) and a shared
 test-kit overlay (`/sdk/test-kit.js`) to trigger diagnostics, stress the queue, and verify
